@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+
+<title>PRN UID CHEAKER</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#050505;
+  --panel:#111;
+  --panel2:#191919;
+  --text:#f5f5f5;
+  --muted:#929292;
+  --border:rgba(255,255,255,.13);
+  --accent:#fff;
+  --green:#52d6a0;
+  --red:#ff6575;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  padding:15px 12px 25px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Hind Siliguri',sans-serif;
+  overflow-x:hidden;
+}
+
+/* LIGHTWEIGHT BACKGROUND */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 30%,#ffffff12,transparent 35%),
+    radial-gradient(ellipse at 80% 70%,#ffffff0b,transparent 35%);
+  animation:bgMove 18s ease-in-out infinite alternate;
+  will-change:transform;
+}
+
+@keyframes bgMove{
+  from{transform:translate3d(-2%,-1%,0)}
+  to{transform:translate3d(2%,2%,0)}
+}
+
+.container{
+  max-width:820px;
+  width:100%;
+  margin:auto;
+  position:relative;
+}
+
+/* HEADER */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 15px;
+  background:#111;
+  border:1px solid var(--border);
+  border-radius:11px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:44px;
+  height:44px;
+  border-radius:9px;
+  overflow:hidden;
+  border:1px solid #ffffff55;
+  flex-shrink:0;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.brand-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.brand-name span{
+  color:#aaa;
+}
+
+.brand-sub{
+  display:block;
+  color:#888;
+  font-family:'Rajdhani',sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.header-icon{
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:white;
+}
+
+/* HERO */
+
+.hero{
+  text-align:center;
+  padding:40px 8px 27px;
+}
+
+.hero-tag{
+  display:inline-block;
+  padding:5px 14px;
+  margin-bottom:15px;
+  border:1px solid #ffffff35;
+  border-radius:3px;
+  background:#ffffff0b;
+  color:#ddd;
+  font-family:'Rajdhani',sans-serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(43px,9vw,70px);
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:2px;
+}
+
+.hero h1 span{
+  display:block;
+  color:#aaa;
+  margin-top:6px;
+}
+
+.hero-description{
+  color:#999;
+  font-size:13px;
+  margin-top:15px;
+}
+
+.hero-line{
+  width:45px;
+  height:2px;
+  margin:18px auto 0;
+  background:white;
+}
+
+/* SEARCH PANEL */
+
+.search-panel{
+  position:relative;
+  padding:22px;
+  background:#111;
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+
+.search-panel::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+}
+
+.panel-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.heading-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:#ffffff0b;
+  border:1px solid #ffffff30;
+  border-radius:9px;
+}
+
+.heading-icon i{
+  color:white;
+}
+
+.panel-heading h3{
+  font-size:18px;
+}
+
+.panel-heading p{
+  font-size:11px;
+  color:#888;
+}
+
+.input-label{
+  display:block;
+  margin-bottom:8px;
+  color:#ccc;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.input-wrap{
+  position:relative;
+}
+
+.input-wrap i{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#ddd;
+}
+
+input{
+  width:100%;
+  height:54px;
+  padding:0 15px 0 45px;
+  background:#080808;
+  border:1px solid #393939;
+  border-radius:8px;
+  outline:none;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+input:focus{
+  border-color:#fff;
+  box-shadow:0 0 0 2px #ffffff15;
+}
+
+input::placeholder{
+  color:#666;
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:13px;
+  font-weight:400;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:15px;
+}
+
+.action{
+  min-height:49px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:1px solid #ffffff45;
+  border-radius:7px;
+  background:linear-gradient(135deg,#292929,#101010);
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .15s,background .15s;
+}
+
+.action:active:not(:disabled){
+  transform:scale(.97);
+}
+
+.action:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.note{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+  color:#888;
+  font-size:11px;
+}
+
+.note i,#cooldownText{
+  color:white;
+}
+
+#cooldownText{
+  font-family:'Rajdhani',sans-serif;
+  font-weight:800;
+  font-size:14px;
+}
+
+/* STATUS */
+
+#status{
+  margin:15px 0;
+  text-align:center;
+  font-size:13px;
+  color:#aaa;
+}
+
+.error-msg{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ff657555;
+  background:#ff657510;
+  color:#ff8290;
+  overflow-wrap:anywhere;
+}
+
+.loader{
+  display:inline-block;
+  width:18px;
+  height:18px;
+  margin-right:8px;
+  vertical-align:middle;
+  border:2px solid #ffffff30;
+  border-top-color:white;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* RESULT */
+
+.result-card{
+  display:none;
+  margin-top:18px;
+  padding:20px;
+  background:#111;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.result-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-bottom:15px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:17px;
+}
+
+.result-header h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:21px;
+  letter-spacing:1px;
+}
+
+.copy-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.copy-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:9px 11px;
+  background:#202020;
+  border:1px solid #ffffff30;
+  border-radius:6px;
+  color:white;
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.copy-btn:active{
+  transform:scale(.97);
+}
+
+.data-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.data-item{
+  min-width:0;
+  padding:12px;
+  background:#090909;
+  border:1px solid #ffffff12;
+  border-radius:7px;
+}
+
+.data-label{
+  color:#888;
+  font-family:'Rajdhani',sans-serif;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
+  text-transform:uppercase;
+}
+
+.data-value{
+  color:#eee;
+  font-size:13px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.image-preview{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.image-preview:empty{
+  display:none;
+}
+
+.image-preview img{
+  max-width:100%;
+  max-height:400px;
+  object-fit:contain;
+  border-radius:9px;
+  border:1px solid #ffffff25;
+  cursor:zoom-in;
+}
+
+.image-credit{
+  display:none;
+  text-align:center;
+  color:#888;
+  font-family:'Rajdhani',sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  margin:8px 0 15px;
+}
+
+.image-credit strong{
+  color:white;
+}
+
+details{
+  margin-top:17px;
+  padding:13px;
+  background:#080808;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+
+summary{
+  color:#ddd;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+pre{
+  margin-top:12px;
+  max-height:350px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#bdbdbd;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* FOOTER */
+
+.developer-area{
+  margin-top:28px;
+  padding:21px 10px 5px;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+
+.developer-area p{
+  color:#888;
+  font-size:11px;
+}
+
+.developer-area .developer-label{
+  margin:7px 0 12px;
+  color:white;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.developer-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:11px 20px;
+  border:1px solid #ffffff40;
+  border-radius:6px;
+  background:#181818;
+  color:white;
+  text-decoration:none;
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+
+.developer-btn i{
+  font-size:17px;
+}
+
+.footer-text{
+  margin-top:17px;
+  color:#666;
+  font-family:'Rajdhani',sans-serif;
+  font-size:10px;
+  letter-spacing:1.3px;
+}
+
+/* IMAGE MODAL */
+
+#imageModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+  background:#000e;
+}
+
+#modalImage{
+  max-width:100%;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:9px;
+}
+
+#imageModal button{
+  position:absolute;
+  top:15px;
+  right:15px;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:50%;
+  background:white;
+  color:black;
+  font-size:23px;
+}
+
+/* MOBILE */
+
+@media(max-width:520px){
+  body{padding:11px 10px 20px}
+  .topbar{padding:10px 12px}
+  .logo{width:40px;height:40px}
+  .brand-name{font-size:19px}
+  .hero{padding:34px 4px 23px}
+  .hero h1{font-size:clamp(42px,12vw,54px)}
+  .search-panel{padding:17px 14px}
+  .action{min-height:46px;font-size:13px}
+  .result-card{padding:15px 12px}
+  .data-grid{gap:7px}
+  .data-item{padding:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <img
+        src="https://i.ibb.co.com/VcR4H1mh/IMG-20261225-210908-988.jpg"
+        alt="PRN UID CHEAKER"
+        fetchpriority="high">
+    </div>
+    <div>
+      <div class="brand-name">PRN <span>UID</span> CHEAKER</div>
+      <span class="brand-sub">FREE FIRE TOOLS</span>
+    </div>
+  </div>
+  <div class="header-icon">
+    <i class="fa-solid fa-fire-flame-curved"></i>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="hero-tag">ADVANCED PLAYER LOOKUP</div>
+  <h1>FREE FIRE <span>ID &amp; OUTFIT</span></h1>
+  <p class="hero-description">Explore Player Information &amp; Outfit Data</p>
+  <div class="hero-line"></div>
+</header>
+
+<section class="search-panel">
+  <div class="panel-heading">
+    <div class="heading-icon">
+      <i class="fa-solid fa-crosshairs"></i>
+    </div>
+    <div>
+      <h3>Player Search</h3>
+      <p>Enter your Free Fire Player UID</p>
+    </div>
+  </div>
+
+  <label class="input-label" for="uidInput">PLAYER UID</label>
+
+  <div class="input-wrap">
+    <i class="fa-solid fa-user"></i>
+    <input
+      type="text"
+      id="uidInput"
+      inputmode="numeric"
+      placeholder="Enter Player UID"
+      autocomplete="off">
+  </div>
+
+  <div class="buttons">
+    <button class="action" id="btnInfo" onclick="fetchData('info')">
+      <i class="fa-solid fa-address-card"></i>
+      ID INFO
+    </button>
+    <button class="action" id="btnOutfit" onclick="fetchData('outfit')">
+      <i class="fa-solid fa-shirt"></i>
+      OUTFIT DATA
+    </button>
+  </div>
+
+  <div class="note">
+    <span><i class="fa-regular fa-clock"></i> Global Cooldown: 6 Seconds</span>
+    <span id="cooldownText"></span>
+  </div>
+</section>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<section class="result-card" id="resultCard">
+  <div class="result-header">
+    <h2 id="resultTitle">PLAYER RESULT</h2>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyBio()">
+        <i class="fa-solid fa-book-open"></i> Copy Bio
+      </button>
+      <button class="copy-btn" onclick="copyJSON()">
+        <i class="fa-regular fa-copy"></i> Copy JSON
+      </button>
+    </div>
+  </div>
+
+  <div class="image-preview" id="visualPreview"></div>
+  <div class="image-credit" id="imageCredit">
+    Powered by <strong>Antony_Astronaut</strong>
+  </div>
+  <div class="data-grid" id="dataGrid"></div>
+
+  <details>
+    <summary><i class="fa-solid fa-code"></i> Raw JSON Response</summary>
+    <pre id="rawJson"></pre>
+  </details>
+</section>
+
+<footer class="developer-area">
+  <p>HAVE QUESTIONS OR NEED SUPPORT?</p>
+  <p class="developer-label">DEVELOPER</p>
+  <a class="developer-btn"
+     href="https://t.me/Antony_Astronaut"
+     target="_blank"
+     rel="noopener noreferrer">
+    <i class="fa-brands fa-telegram"></i>
+    Antony_Astronaut
+  </a>
+  <div class="footer-text">PRN UID CHEAKER | FREE FIRE TOOLS</div>
+</footer>
+
+</div>
+
+<div id="imageModal" onclick="closeModal()">
+  <button aria-label="Close" onclick="event.stopPropagation();closeModal()">&times;</button>
+  <img id="modalImage" alt="Outfit Preview">
+</div>
+
+<script>
+'use strict';
+
+const BASE_URL = "https://info-api.raadvai.workers.dev";
+
+let currentJsonData = null;
+let cooldownUntil = 0;
+let cooldownTimer = null;
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+function setStatus(message,isError=false){
+  const status = $('status');
+  status.replaceChildren();
+
+  if(isError){
+    const box = document.createElement('div');
+    box.className = 'error-msg';
+    box.textContent = message;
+    status.appendChild(box);
+  }else{
+    status.textContent = message;
+  }
+}
+
+function startCooldown(seconds=6){
+  cooldownUntil = Date.now() + seconds*1000;
+  clearInterval(cooldownTimer);
+  updateCooldown();
+  cooldownTimer = setInterval(updateCooldown,250);
+}
+
+function updateCooldown(){
+  const remaining = Math.max(
+    0,
+    Math.ceil((cooldownUntil-Date.now())/1000)
+  );
+
+  const disabled = busy || remaining>0;
+
+  $('btnInfo').disabled = disabled;
+  $('btnOutfit').disabled = disabled;
+
+  $('cooldownText').textContent =
+    remaining>0 ? `Wait ${remaining}s` : '';
+
+  if(remaining<=0){
+    clearInterval(cooldownTimer);
+  }
+}
+
+function addImage(url,label){
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = label || 'Player Image';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+
+  img.onclick = () => openModal(url);
+  img.onerror = () => img.remove();
+
+  $('visualPreview').appendChild(img);
+}
+
+function openModal(url){
+  $('modalImage').src = url;
+  $('imageModal').style.display = 'flex';
+}
+
+function closeModal(){
+  $('imageModal').style.display = 'none';
+  $('modalImage').removeAttribute('src');
+}
+
+/* SMART DATA GRID */
+
+function renderSmartGrid(obj,container,prefix='',depth=0){
+  if(depth>8 || obj===null || typeof obj!=='object'){
+    return;
+  }
+
+  for(const [key,value] of Object.entries(obj)){
+    if(value===null || value===undefined || value===''){
+      continue;
+    }
+
+    const label = prefix ? `${prefix} › ${key}` : key;
+
+    if(typeof value==='object' && !Array.isArray(value)){
+      renderSmartGrid(value,container,label,depth+1);
+      continue;
+    }
+
+    if(typeof value==='string' &&
+       /^https?:\/\//i.test(value) &&
+       /\.(jpeg|jpg|gif|png|webp)(?:[?#]|$)/i.test(value)){
+      addImage(value,label);
+    }
+
+    const item = document.createElement('div');
+    item.className = 'data-item';
+
+    const heading = document.createElement('div');
+    heading.className = 'data-label';
+    heading.textContent = label.replace(/_/g,' ');
+
+    const content = document.createElement('div');
+    content.className = 'data-value';
+
+    if(Array.isArray(value)){
+      content.textContent = value.map(v =>
+        typeof v==='object' && v!==null
+          ? JSON.stringify(v)
+          : String(v)
+      ).join(', ');
+    }else{
+      content.textContent = String(value);
+    }
+
+    item.append(heading,content);
+    container.appendChild(item);
+  }
+}
+
+/* FETCH API */
+
+async function fetchData(type){
+  if(busy || Date.now()<cooldownUntil) return;
+
+  const uid = $('uidInput').value.trim();
+
+  if(!/^\d+$/.test(uid)){
+    setStatus('⚠️ দয়া করে সঠিক Free Fire UID লিখুন।',true);
+    return;
+  }
+
+  busy = true;
+  startCooldown(6);
+
+  setStatus('Player data loading...');
+
+  $('resultCard').style.display='none';
+  $('visualPreview').replaceChildren();
+  $('imageCredit').style.display='none';
+  $('dataGrid').replaceChildren();
+  $('rawJson').textContent='';
+  currentJsonData=null;
+
+  const endpoint = type==='info'
+    ? `${BASE_URL}/info?uid=${encodeURIComponent(uid)}`
+    : `${BASE_URL}/outfit?uid=${encodeURIComponent(uid)}`;
+
+  try{
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      20000
+    );
+
+    let response;
+
+    try{
+      response = await fetch(endpoint,{
+        signal:controller.signal
+      });
+    }finally{
+      clearTimeout(timeout);
+    }
+
+    const contentType =
+      response.headers.get('content-type') || '';
+
+    if(!response.ok){
+      const errorText = await response.text();
+      throw new Error(
+        `HTTP ${response.status}: ${errorText.slice(0,250)}`
+      );
+    }
+
+    if(contentType.includes('image/')){
+      const blob = await response.blob();
+      const imageUrl = URL.createObjectURL(blob);
+
+      addImage(imageUrl,'Player Outfit');
+
+      $('resultTitle').textContent=`OUTFIT IMAGE • ${uid}`;
+      $('imageCredit').style.display='block';
+      $('rawJson').textContent='API returned an image file.';
+
+    }else{
+      const text = await response.text();
+      let data;
+
+      try{
+        data = JSON.parse(text);
+      }catch{
+        throw new Error(
+          'API returned non-JSON data: '+text.slice(0,250)
+        );
+      }
+
+      currentJsonData = data;
+      $('rawJson').textContent=JSON.stringify(data,null,4);
+
+      $('resultTitle').textContent =
+        (type==='info'?'PLAYER INFORMATION':'OUTFIT DATA')
+        +' • '+uid;
+
+      if(typeof data==='object' && data!==null){
+        renderSmartGrid(data,$('dataGrid'));
+      }else{
+        $('dataGrid').textContent=String(data);
+      }
+    }
+
+    setStatus('');
+    $('resultCard').style.display='block';
+
+  }catch(error){
+    const message = error.name==='AbortError'
+      ? 'Request timeout. API সাড়া দিতে দেরি করছে।'
+      : error.message;
+
+    setStatus('❌ '+message,true);
+
+  }finally{
+    busy=false;
+    updateCooldown();
+  }
+}
+
+/* COPY JSON */
+
+async function copyJSON(){
+  if(currentJsonData===null){
+    setStatus('কপি করার মতো JSON ডেটা নেই।',true);
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(
+      JSON.stringify(currentJsonData,null,4)
+    );
+    setStatus('✓ JSON successfully copied!');
+  }catch{
+    setStatus('Clipboard access পাওয়া যায়নি।',true);
+  }
+}
+
+/* COPY BIO */
+
+async function copyBio(){
+  if(!currentJsonData || typeof currentJsonData!=='object'){
+    setStatus('কপি করার মতো Bio পাওয়া যায়নি।',true);
+    return;
+  }
+
+  const keys=[
+    'bio','signature','intro',
+    'introduction','description'
+  ];
+
+  let bioValue='';
+
+  function findBio(obj){
+    if(!obj || typeof obj!=='object' || bioValue) return;
+
+    for(const [key,value] of Object.entries(obj)){
+      if(
+        keys.includes(key.toLowerCase()) &&
+        typeof value==='string' &&
+        value.trim()
+      ){
+        bioValue=value.trim();
+        return;
+      }
+
+      if(value && typeof value==='object'){
+        findBio(value);
+      }
+    }
+  }
+
+  findBio(currentJsonData);
+
+  if(!bioValue){
+    setStatus('এই Player Data-তে Bio পাওয়া যায়নি।',true);
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(bioValue);
+    setStatus('✓ Player Bio copied!');
+  }catch{
+    setStatus('Clipboard access পাওয়া যায়নি।',true);
+  }
+}
+
+/* ENTER KEY */
+
+$('uidInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    fetchData('info');
+  }
+});
+
+/* ESCAPE */
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeModal();
+  }
+});
+
+updateCooldown();
+</script>
+</body>
+</html>
